@@ -6,7 +6,7 @@
     "email": "kontakt@pawellapinski.pl",
     "url": "https://github.com/plapinski"
   },
-  "description": "Skills for explaining ideas with plain language and diagrams.",
+  "description": "Skills for clear explanations and plain-language writing.",
   "plugins": [
     {
       "name": "explain",
@@ -20,6 +20,21 @@
         "thinking",
         "communication",
         "visualization"
+      ],
+      "license": "MIT"
+    },
+    {
+      "name": "put",
+      "source": "./plugins/put",
+      "description": "Write and edit plain English for international readers. Put the answer first, keep every fact that matters, and apply Simplified Technical English to procedures and technical descriptions.",
+      "category": "productivity",
+      "keywords": [
+        "plain-language",
+        "plain-english",
+        "writing",
+        "editing",
+        "simplified-technical-english",
+        "communication"
       ],
       "license": "MIT"
     }

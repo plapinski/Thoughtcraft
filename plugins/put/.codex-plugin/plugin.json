@@ -1,0 +1,38 @@
+{
+  "name": "put",
+  "version": "0.1.0",
+  "description": "Write and edit plain English for international readers. Put the answer first, keep every fact that matters, and apply Simplified Technical English to procedures and technical descriptions.",
+  "author": {
+    "name": "Paweł Łapiński",
+    "email": "kontakt@pawellapinski.pl",
+    "url": "https://github.com/plapinski"
+  },
+  "homepage": "https://github.com/plapinski/Thoughtcraft",
+  "repository": "https://github.com/plapinski/Thoughtcraft",
+  "license": "MIT",
+  "keywords": [
+    "plain-language",
+    "plain-english",
+    "writing",
+    "editing",
+    "simplified-technical-english",
+    "communication"
+  ],
+  "skills": "./skills/",
+  "hooks": "./hooks/hooks.json",
+  "interface": {
+    "displayName": "Put Simply",
+    "shortDescription": "Clear, precise English for international readers.",
+    "longDescription": "Write and edit plain English for international readers. Put the answer first, keep every fact that matters, and apply Simplified Technical English to procedures and technical descriptions.",
+    "developerName": "Paweł Łapiński",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive"
+    ],
+    "websiteURL": "https://github.com/plapinski/Thoughtcraft",
+    "defaultPrompt": [
+      "Rewrite this in plain English and keep the technical details.",
+      "Make this progress update shorter and clearer."
+    ]
+  }
+}

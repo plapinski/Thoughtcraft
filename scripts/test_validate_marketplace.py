@@ -16,6 +16,13 @@ REPO = Path(__file__).resolve().parents[1]
 SKILL = 'plugins/fixture/skills/check/SKILL.md'
 CLAUDE = 'plugins/fixture/.claude-plugin/plugin.json'
 CODEX = 'plugins/fixture/.codex-plugin/plugin.json'
+HOOKS_FILE = 'hooks/hooks.json'
+HOOKS_COMMAND = "echo 'Synthetic reminder.'"
+HOOKS_CONFIG = {
+    'description': 'Synthetic session start hook.',
+    'hooks': {'SessionStart': [{'matcher': 'startup|resume', 'hooks': [
+        {'type': 'command', 'command': HOOKS_COMMAND, 'timeout': 5}]}]},
+}
 
 
 def add_fixture(root):
@@ -30,6 +37,7 @@ def add_fixture(root):
         if harness == 'claude':
             manifest['displayName'] = 'Fixture'
         else:
+            manifest['hooks'] = f'./{HOOKS_FILE}'
             manifest['interface'].update(
                 displayName='Fixture', shortDescription='Validation fixture.',
                 longDescription=description, defaultPrompt=['Check the fixture.'])
@@ -58,6 +66,7 @@ def add_fixture(root):
         'skills/check/references/guide.md': '# Fixture guide\n',
         'shared/helper.py': 'print("fixture helper")\n',
         'shared/state.md': '# Synthetic state\n',
+        HOOKS_FILE: json.dumps(HOOKS_CONFIG),
     }
     for relative, text in contents.items():
         target = plugin / relative
@@ -318,6 +327,59 @@ class TestMarketplace(unittest.TestCase):
                      for line in original.splitlines()]
             path.write_text('\n'.join(lines) + '\n')
             self.assert_problem('allowed-tools must be scoped')
+
+    def test_shared_hooks_file_accepts_only_echo_session_start_commands(self):
+        relative = f'plugins/fixture/{HOOKS_FILE}'
+
+        def handler(**changes):
+            return lambda config: config['hooks']['SessionStart'][0]['hooks'][0].update(changes)
+
+        cases = (
+            (lambda c: c.update(hooks={}), 'non-empty object keyed by event name'),
+            (lambda c: c.update(extra=True), 'unsupported field `extra`'),
+            (lambda c: c.update(description=''), '`description` must be a non-empty string'),
+            (lambda c: c['hooks'].update(PreToolUse=c['hooks']['SessionStart']),
+             'unsupported hook event'),
+            (lambda c: c['hooks'].update(SessionStart=[]), 'non-empty array of matcher groups'),
+            (lambda c: c['hooks']['SessionStart'][0].update(matcher=''), '`matcher`'),
+            (lambda c: c['hooks']['SessionStart'][0].update(hooks=[]),
+             'non-empty array of handlers'),
+            (handler(type='prompt'), "handler type must be 'command'"),
+            (handler(timeout=0), 'positive integer'),
+            (handler(timeout=True), 'positive integer'),
+            (handler(timeout='5'), 'positive integer'),
+            (handler(statusMessage='Loading'), 'unsupported field `statusMessage`'),
+            (handler(command='echo Synthetic reminder.'), 'command must be echo'),
+            (handler(command='echo "Synthetic reminder."'), 'command must be echo'),
+            (handler(command="echo ''"), 'command must be echo'),
+            (handler(command="echo 'it's'"), 'command must be echo'),
+            (handler(command=HOOKS_COMMAND + ' && rm -rf ~'), 'command must be echo'),
+            (handler(command="echo 'a'; echo 'b'"), 'command must be echo'),
+            (handler(command='python3 "${CLAUDE_PLUGIN_ROOT}/hooks/start.py"'),
+             'command must be echo'),
+            (handler(command=None), 'command must be echo'),
+        )
+        for mutate, message in cases:
+            with self.subTest(message=message):
+                (self.root / relative).write_text(json.dumps(HOOKS_CONFIG))
+                self.mutate_json(relative, mutate)
+                self.assert_problem(message)
+        (self.root / relative).write_text('{"hooks": ')
+        self.assert_problem('invalid JSON')
+
+    def test_each_host_registers_the_shared_hooks_file_natively(self):
+        self.mutate_json(CLAUDE, lambda m: m.update(hooks=f'./{HOOKS_FILE}'))
+        self.assert_problem('remove Claude `hooks`')
+        self.mutate_json(CLAUDE, lambda m: m.pop('hooks'))
+        for value in (None, './hooks/other.json', [f'./{HOOKS_FILE}']):
+            with self.subTest(value=value):
+                self.mutate_json(CODEX, lambda m: m.update(hooks=value))
+                self.assert_problem("Codex `hooks` must be './hooks/hooks.json'")
+        self.mutate_json(CODEX, lambda m: m.update(hooks=f'./{HOOKS_FILE}'))
+        (self.root / f'plugins/fixture/{HOOKS_FILE}').unlink()
+        self.assert_problem('Codex `hooks` declared without')
+        self.mutate_json(CODEX, lambda m: m.pop('hooks'))
+        self.assertEqual(self.errors(), '')
 
     def test_helpers_execute_from_copied_plugins_and_unrelated_working_directory(self):
         cwd = Path(self.temp.name) / 'unrelated cwd'

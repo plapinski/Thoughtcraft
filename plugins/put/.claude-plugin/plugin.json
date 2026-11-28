@@ -1,0 +1,22 @@
+{
+  "name": "put",
+  "displayName": "Put Simply",
+  "version": "0.1.0",
+  "description": "Write and edit plain English for international readers. Put the answer first, keep every fact that matters, and apply Simplified Technical English to procedures and technical descriptions.",
+  "author": {
+    "name": "Paweł Łapiński",
+    "email": "kontakt@pawellapinski.pl",
+    "url": "https://github.com/plapinski"
+  },
+  "homepage": "https://github.com/plapinski/Thoughtcraft",
+  "repository": "https://github.com/plapinski/Thoughtcraft",
+  "license": "MIT",
+  "keywords": [
+    "plain-language",
+    "plain-english",
+    "writing",
+    "editing",
+    "simplified-technical-english",
+    "communication"
+  ]
+}
