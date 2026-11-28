@@ -32,7 +32,7 @@ Install only the plugins you want.
 
 Start a new session or task after installation.
 
-## Use
+## Explain
 
 In Claude Code:
 
@@ -52,7 +52,25 @@ plain language, or both.
 
 See [worked examples](plugins/explain/EXAMPLES.md) for every mode and shape.
 
-Put Simply works the same way. In Claude Code:
+## Put Simply
+
+Put Simply writes for readers who may not have English as their first
+language. It writes at CEFR B2 (upper-intermediate English) and starts with
+the answer. It keeps every fact the reader needs and removes filler. For
+procedures and technical descriptions, it applies ASD-STE100 Simplified
+Technical English.
+
+> **Before:** Great question! So basically, after digging into this quite a
+> bit, it turns out the flaky test was really a race condition in the cache
+> layer — two requests were writing at the same time — so I went ahead and
+> added a lock in `cache.py`, and it has now passed 50 runs in a row, though I
+> haven't gotten around to the full suite yet.
+>
+> **After:** The test failed because two requests wrote to the cache at the
+> same time. I added a lock in `cache.py`. The test then passed 50 times in a
+> row. I have not run the full test suite.
+
+In Claude Code:
 
 ```text
 /put:simply Rewrite this release note for international readers: ...
