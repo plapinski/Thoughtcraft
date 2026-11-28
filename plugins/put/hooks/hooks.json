@@ -1,0 +1,16 @@
+{
+  "description": "Remind the model to write plain English at the start of each session.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo 'Put Simply is active for this session. When you write English for the user (replies, progress updates, reviews, instructions, or documentation), use the put:simply skill. In short: start with the answer, the result, or the action the reader needs to take. Keep each fact the reader needs to understand, decide, or act, and remove filler. Write for a CEFR B2 reader with familiar words and complete sentences. Apply ASD-STE100 rules to procedures and technical descriptions. Copy commands, identifiers, code, and quotations exactly. If the user writes in another language, reply in that language.'",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

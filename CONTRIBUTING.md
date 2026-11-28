@@ -11,6 +11,7 @@ Claude Code can load your working plugin directly:
 
 ```sh
 claude --plugin-dir plugins/explain
+claude --plugin-dir plugins/put
 ```
 
 To test a native installation, use a disposable checkout and an isolated
@@ -59,12 +60,14 @@ For packaging changes, also run:
 ```sh
 claude plugin validate . --strict
 claude plugin validate plugins/explain --strict
+claude plugin validate plugins/put --strict
 ```
 
 The shared validator checks catalogs, paired manifests, skill metadata,
-invocation policies, and bundled resource paths. It accepts an optional
-repository path and exits with 0 for success, 1 for validation failures, or 2
-when it cannot run. CI runs these checks in `.github/workflows/validate.yml`.
+invocation policies, plugin hooks, and bundled resource paths. It accepts an
+optional repository path and exits with 0 for success, 1 for validation
+failures, or 2 when it cannot run. CI runs these checks in
+`.github/workflows/validate.yml`.
 
 For installation changes, verify native discovery and bundled files in isolated
 profiles. Run helpers from an installed path containing spaces and an unrelated

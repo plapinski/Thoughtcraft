@@ -24,6 +24,12 @@ Keep skill-specific references and helpers beside `SKILL.md` in `references/`
 and `scripts/`. Shared plugin code belongs in `plugins/<name>/shared/`.
 Ship every resource a skill uses inside its plugin.
 
+Plugin hooks live in `hooks/hooks.json`. Claude Code discovers that file, so
+do not add a `hooks` field to the Claude manifest. In the Codex manifest, set
+`"hooks": "./hooks/hooks.json"`. Use only `SessionStart` command handlers that
+`echo` one single-quoted text; both hosts add that output to the model's
+context. Codex runs a plugin hook only after the user reviews and trusts it.
+
 ## Skill conventions
 
 Use kebab-case names: plugins name a topic, skills name an action
